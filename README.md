@@ -1,125 +1,95 @@
-# Project: BTA - Business Trip Advisor (Travel Companion)  
+# BTA — Business Trip Advisor
 
-[![build-shield]](#)
-[![code-clean]](#)
-[![dependencies]](#)
-[![browsers]](#)
+A web application for employees who travel on business: it shows accommodation, transport, weather and nearby places for a destination city, and lets colleagues leave ratings and tips for future trips. Built in 2019 by a six-person team as a Comtrade internship project.
 
+![React](https://img.shields.io/badge/React-16-61DAFB?logo=react&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-5-CA4245?logo=reactrouter&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white)
 
-<br />
-<p align="center">
-  <a href="">
-    <h1 align="center">BTA.</h1>
-  </a>
+![BTA screenshots](forReadme/combine_images.jpg)
 
-<h3 align="center">Application Business Trip Advisor should improve internal communication among employees who are traveling for business. </h3> <br>
+![More BTA screenshots](forReadme/combine_images2.jpg)
 
-## About project:
+## Features
 
-BTA application should provide information about accommodation and life in the city to Comtrade employees, and give them opportunity to share useful information with their colleagues for future trips to the same location.
+- Login with a JSON Web Token (valid for 12 hours, kept in `localStorage`) and protected routes for the main app and the admin panel.
+- Current-location view: browser geolocation, a HERE map, current weather and six nearby places.
+- City view: pick a city to see its map, weather forecast, hotels, transport options and "City life" categories.
+- Feedback with a 0–10 rating and comments for cities, hotels and transport.
+- Admin panel for users, cities, accommodation, transport providers, transportation and feedback.
+- Express REST API on top of MySQL with token-protected CRUD endpoints.
 
-> Travel Experience
+## Tech stack
 
-This product should serve employees community to improve their traveling experience through feedback and helpful tips and tricks from peers.
+| Area | Technologies |
+| --- | --- |
+| Front end | React 16 (ejected Create React App, webpack 3), React Router 5, Axios, Font Awesome, CSS Modules |
+| Back end | Node.js, Express 4, `mysql`, `jsonwebtoken`, `cors`, `morgan` |
+| External services | HERE Maps and Places, Apixu weather API, a RapidAPI scraping service for hotel previews |
 
-Our team sprint is manifested through our commitment in helping others have more pleasant traveling experience, avoid dangers or simply enjoy more. 
+## Getting started
 
+Prerequisites: Node.js with npm, and a MySQL database with the BTA tables. No database schema or dump is included in the repository.
 
-> Application screenshots
-
-![product-screenshot]
-
-![product-screenshot2]
-
-## Technology used
-
-<p align="center">
-    <img src="./forReadme/react_logo.jpg" alt="Logo" width="200" height="290">
-
-> HTML5, CSS3, ES6, React.js with React Router, phpMyAdmin, MySQL, Express.js, Webpack, RESTapi, Axios...
-
-[![html]](#)&nbsp;
-[![css]](#)&nbsp;
-[![js]](#)&nbsp;
-[![axios]](https://www.npmjs.com/package/axios)&nbsp;
-[![webpack]](https://webpack.js.org/)
-<br>
-<p align="center">
-    <img src="./forReadme/react.jpg" alt="Logo">
-<br>
-
-## Installation
-
-> 1. Clone the repo
-```sh
-git clone https://github.com/ComtradePraksa/bta.git
-```
-> 2. Install NPM packages
-```sh
+```bash
+git clone https://github.com/Danilo3110/bta.git
+cd bta
 npm install
 ```
- - or using Yarn:
-```sh
-yarn install
+
+Start the API (listens on `http://localhost:3001`):
+
+```bash
+node backend/server.js
 ```
-> 3. Start mySQL server
-```sh
-cd ./backend
+
+Start the front end:
+
+```bash
+npm start
 ```
-```sh
-node server.js
+
+> **Note:** the app was ejected from Create React App, but the generated `config/` and `scripts/` folders are listed in `.gitignore` and are not in the repository. `npm start`, `npm run build` and `npm test` will not run from a fresh clone until those folders are restored.
+
+### Configuration
+
+- Database connection settings: `backend/config/config.js`. They originally pointed to a free hosted MySQL service; use your own database instead.
+- The front end calls the API at `http://localhost:3001` (`src/apis/btaApi.js`).
+- The HERE, Apixu and RapidAPI integrations were set up with 2019-era keys directly in the source files. These services and keys may no longer work, so the maps, weather, nearby places and hotel previews may need new keys.
+
+## Project structure
+
+```text
+backend/
+  config/         MySQL connection settings
+  routes/         REST endpoints (users, locations, accommodations, providers, transportations, feedback, login)
+  server.js       Express server (port 3001)
+  verifyToken.js  JWT middleware
+forReadme/        Screenshots used in this README
+public/           index.html (loads the HERE Maps scripts), manifest, favicon
+src/
+  apis/           API helpers (BTA backend, HERE geocoder, hotel scraper)
+  components/
+    Login/
+    Main/         Nav, ChooseCity, CurrentLocation, City, Hotels, FeedbackContainer, AdminPanel
+  utils/          Axios auth header helper
+  ProtectedRoute.js
 ```
-> 4. Start project
-```sh
-npm run start
-```
-<br>
 
-## Application demo
+## Background
 
-> Demo available on Heroku: https://business-travel-assistant.herokuapp.com/
+Built in 2019 by a team of six as a project in the Comtrade internship program (the upstream organization is [ComtradePraksa](https://github.com/ComtradePraksa/bta); *praksa* is Serbian for internship). This repository is Danilo Lukić's fork, kept as a record of early work and not actively maintained. The original Heroku demo is no longer online.
 
-> Login with: demo/demo
+## Authors
 
-<br>
+- [Danilo Lukić](https://github.com/Danilo3110)
+- [Darko Mingovski](https://github.com/darkomingovski)
+- [Aleksandar Lekić](https://github.com/LAleksandar)
+- [Bojan Ćuk](https://github.com/bojan30)
+- [Martina Trajković](https://github.com/MartinaTrajkovic)
+- [Irena Šestak](https://github.com/9999starlight)
 
-## Developers on this project
+## License
 
-[![built]](https://github.com/Danilo3110)<br>
-[![built2]](https://github.com/darkomingovski)<br>
-[![built3]](https://github.com/LAleksandar)<br>
-[![built4]](https://github.com/bojan30)<br>
-[![built5]](https://github.com/MartinaTrajkovic)<br>
-[![built6]](https://github.com/9999starlight)<br>
-
-
-> Project Link: [Git Hub Repo](https://github.com/ComtradePraksa/bta)
-
-<br>
-
-## Acknowledgements
-
-* [Img Shields](https://shields.io)
-* [Animate.css](https://daneden.github.io/animate.css)
-* [Loaders.css](https://connoratherton.com/loaders)
-* [Font Awesome](https://fontawesome.com)
-
-<!-- LINKS & IMAGES -->
-[build-shield]: https://img.shields.io/badge/build-passing-brightgreen.svg?style=popout
-[code-clean]: https://img.shields.io/badge/code_style-standard-brightgreen.svg?style=popout
-[dependencies]: https://img.shields.io/badge/dependencies-up_to_date-brightgreen.svg?style=popout
-[browsers]: https://img.shields.io/badge/browsers_tested-Chrome|Firefox|Opera|Brave-blue.svg?style=popout
-[built]: https://img.shields.io/badge/BUILT_BY_DEVELOPER-_Danilo_Lukić-important.svg?style=for-the-badge&logo=git
-[built2]: https://img.shields.io/badge/BUILT_BY_DEVELOPER-_Darko_Mingovski-important.svg?style=for-the-badge&logo=git
-[built3]: https://img.shields.io/badge/BUILT_BY_DEVELOPER-_Aleksandar_Lekić-important.svg?style=for-the-badge&logo=git
-[built4]: https://img.shields.io/badge/BUILT_BY_DEVELOPER-_Bojan_Ćuk-important.svg?style=for-the-badge&logo=git
-[built5]: https://img.shields.io/badge/BUILT_BY_DEVELOPER-_Martina_Trajković-important.svg?style=for-the-badge&logo=git
-[built6]: https://img.shields.io/badge/BUILT_BY_DEVELOPER-_Irena_Šestak-important.svg?style=for-the-badge&logo=git
-[html]: https://img.shields.io/badge/HTML-v5-red.svg?style=popout-square&logo=html5
-[react]: https://img.shields.io/badge/React.js.svg?style=popout-square&logo=react
-[css]: https://img.shields.io/badge/CSS-v3-blue.svg?style=popout-square&logo=css3
-[js]: https://img.shields.io/badge/JavaScript-ES6-yellow.svg?style=popout-square&logo=javascript
-[webpack]: https://img.shields.io/badge/WebPack-v4.29.6-blue.svg?style=popout-square&logo=webpack
-[axios]: https://img.shields.io/badge/AXIOS-v0.18-lightblue.svg?style=popout-square&logo=codesandbox
-[product-screenshot]: ./forReadme/combine_images.jpg
-[product-screenshot2]: ./forReadme/combine_images2.jpg
+No license has been specified; all rights reserved by the authors.
